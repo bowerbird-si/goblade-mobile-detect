@@ -126,9 +126,9 @@ func rewriteWithNamespaces(source goblade.Source, namespaces map[string]string) 
 				return "", fmt.Errorf("@%s requires a Mobile Detect rule key", name)
 			}
 			replacement = "@if(mobile_detect.is(" + arg + "))"
-		} else if j < len(text) && word(text[j]) && word(replacement[len(replacement)-1]) {
-			// Discarding an empty or ignored argument list like @endmobile()suffix
-			// or @elsedesktop()Phone must not fuse @endif/@else with the next word.
+		} else if j < len(text) && word(replacement[len(replacement)-1]) && needsTagBoundary(text, j) {
+			// Discarding an argument list on @else/@endif must not fuse the
+			// rewritten tag with a following word, directive, or parenthesized text.
 			replacement += `{{ "" }}`
 		}
 		out.WriteString(text[start:i])
@@ -156,6 +156,17 @@ func byteAt(s string, i int) byte {
 
 func space(b byte) bool { return b == ' ' || b >= '\t' && b <= '\r' }
 
+func needsTagBoundary(text string, j int) bool {
+	if word(text[j]) || text[j] == '@' {
+		return true
+	}
+	k := j
+	for k < len(text) && (text[k] == ' ' || text[k] == '\t') {
+		k++
+	}
+	return k < len(text) && text[k] == '('
+}
+
 func skipEscapedDirective(text string, i int) int {
 	// Advance past @@ and any immediately following escaped directive name and
 	// parenthesized argument list so content like @@device("@desktop") stays literal.
@@ -180,7 +191,6 @@ func skipEscapedDirective(text string, i int) int {
 		if end := argumentEnd(text, argStart); end >= 0 {
 			return end
 		}
-		return len(text)
 	}
 	return j
 }
@@ -220,7 +230,7 @@ func skipComponentTag(text string, start int, namespaces map[string]string) int 
 		if open, end := protected(text, i); open != 0 {
 			stop := delimitedEnd(text[i:], open, end)
 			if stop < 0 {
-				return len(text)
+				return start
 			}
 			i += stop
 			continue
@@ -235,11 +245,12 @@ func skipComponentTag(text string, start int, namespaces map[string]string) int 
 		}
 		i++
 	}
-	return len(text)
+	return start
 }
 
 func protected(text string, i int) (int, string) {
 	source := text[i:]
+	notEscaped := i == 0 || text[i-1] != '@'
 	boundary := i == 0 || (!word(text[i-1]) && text[i-1] != '@')
 	switch {
 	case strings.HasPrefix(source, "{{--"):
@@ -250,7 +261,7 @@ func protected(text string, i int) (int, string) {
 		return 2, "}}"
 	case strings.HasPrefix(source, "{!!"):
 		return 3, "!!}"
-	case boundary && rawTag(source, "@verbatim"):
+	case notEscaped && rawTag(source, "@verbatim"):
 		return len("@verbatim"), "@endverbatim"
 	case boundary && rawTag(source, "@code") && !strings.HasPrefix(strings.TrimLeft(source[len("@code"):], " \t"), "("):
 		return len("@code"), "@endcode"

@@ -231,6 +231,14 @@ func TestGateRegressions(t *testing.T) {
 		if err != nil || got != "Phone " {
 			t.Fatalf("elsedesktop()Phone: got %q, %v; want %q", got, err, "Phone ")
 		}
+		got, err = engine.RenderString(`@mobile A @endmobile()@mobile B @endmobile`, nil, goblade.WithContext(ctx))
+		if err != nil || strings.Join(strings.Fields(got), " ") != "A B" {
+			t.Fatalf("endmobile()@mobile: got %q, %v; want A B", got, err)
+		}
+		got, err = engine.RenderString(`@mobile A @endmobile()(Hello)`, nil, goblade.WithContext(ctx))
+		if err != nil || !strings.HasSuffix(got, "(Hello)") || strings.TrimSpace(got) != "A (Hello)" {
+			t.Fatalf("endmobile()(Hello): got %q, %v; want A (Hello)", got, err)
+		}
 	})
 
 	t.Run("endverbatim-prefix-closer", func(t *testing.T) {
@@ -239,6 +247,18 @@ func TestGateRegressions(t *testing.T) {
 		got, err := engine.RenderString(`@verbatim Raw @endverbatimText @mobile Phone @endmobile`, nil, goblade.WithContext(ctx))
 		if err != nil || got != "Raw Text  Phone " {
 			t.Fatalf("endverbatimText: got %q, %v; want %q", got, err, "Raw Text  Phone ")
+		}
+		got, err = engine.RenderString(`word@verbatim @os @endverbatim`, nil, goblade.WithContext(ctx))
+		if err != nil || strings.TrimSpace(got) != "word @os" {
+			t.Fatalf("word@verbatim: got %q, %v; want word @os", got, err)
+		}
+		got, err = engine.RenderString(`@@device(unclosed @mobile Phone @endmobile`, nil, goblade.WithContext(ctx))
+		if err != nil || !strings.Contains(got, "Phone") || strings.Contains(got, "@mobile") {
+			t.Fatalf("incomplete escaped arg: got %q, %v", got, err)
+		}
+		got, err = engine.RenderString(`<x-card title="unclosed @mobile Phone @endmobile`, nil, goblade.WithContext(ctx))
+		if err != nil || !strings.Contains(got, "Phone") || strings.Contains(got, "@mobile") {
+			t.Fatalf("incomplete component tag: got %q, %v", got, err)
 		}
 	})
 

@@ -24,7 +24,7 @@ func BladeOption() blade.Option {
 }
 
 // Package installs Blade with the mobile directives and adds Middleware to
-// the web and API stacks, for example framework.WithPackages(laravel.Package()).
+// the web and API stacks, for example framework.Options{Packages: []framework.Package{laravel.Package()}}.
 // Use it in place of blade.Package in app options.
 func Package(opts ...blade.Option) framework.Package {
 	return registration{slices.Clone(opts)}
