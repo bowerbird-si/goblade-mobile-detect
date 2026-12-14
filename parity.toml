@@ -17,410 +17,503 @@ source = "github.com/bowerbird-si/oxblade-mobile-detect@6587fe50eafb5a4ab68cc7fa
 path = "testdata/conformance"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-14
 
-# The ability rows come from the owner: `scripts/kit parity sync` adds them as planned rows. Set each
-# row's status and tests for this port; the ids stay the owner's.
+# The ability IDs and fixture outputs come from the Rust fixture owner.
 
 [[ability]]
 id = "directive.desktop"
 upstream = "@desktop (DesktopBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/desktop-lines-desktop"]
 
 [[ability]]
 id = "directive.elsedesktop"
 upstream = "@elsedesktop (DesktopBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/desktop-lines-iphone"]
 
 [[ability]]
 id = "directive.enddesktop"
 upstream = "@enddesktop (DesktopBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/desktop-lines-desktop"]
 
 [[ability]]
 id = "directive.mobile"
 upstream = "@mobile (MobileBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/mobile-lines-iphone"]
 
 [[ability]]
 id = "directive.elsemobile"
 upstream = "@elsemobile (MobileBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/mobile-lines-desktop"]
 
 [[ability]]
 id = "directive.endmobile"
 upstream = "@endmobile (MobileBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/mobile-lines-iphone"]
 
 [[ability]]
 id = "directive.tablet"
 upstream = "@tablet (TabletBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/tablet-lines-ipad"]
 
 [[ability]]
 id = "directive.elsetablet"
 upstream = "@elsetablet (TabletBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/tablet-lines-desktop"]
 
 [[ability]]
 id = "directive.endtablet"
 upstream = "@endtablet (TabletBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/tablet-lines-ipad"]
 
 [[ability]]
 id = "directive.handheld"
 upstream = "@handheld (HandheldBladeDirective)"
-status = "planned"
+status = "diverged"
 core = true
+reason = "GoBlade leaves a tag glued to a word as literal text. Put @handheld after whitespace or punctuation."
+tests = ["conformance_test.go::TestPHPDirectives/tag-glued-to-word-desktop", "conformance_test.go::TestPHPDirectives/tag-glued-to-word-iphone", "conformance_test.go::TestPHPDirectives/handheld-lines-iphone"]
 
 [[ability]]
 id = "directive.elsehandheld"
 upstream = "@elsehandheld (HandheldBladeDirective; the README spells it @elsehandheld)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/handheld-lines-desktop"]
 
 [[ability]]
 id = "directive.endhandheld"
 upstream = "@endhandheld (HandheldBladeDirective)"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/handheld-lines-iphone"]
 
 [[ability]]
 id = "directive.nottablet"
 upstream = "@nottablet (NotTabletBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/nottablet-lines-iphone"]
 
 [[ability]]
 id = "directive.elsenottablet"
 upstream = "@elsenottablet (NotTabletBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/nottablet-lines-ipad"]
 
 [[ability]]
 id = "directive.endnottablet"
 upstream = "@endnottablet (NotTabletBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/nottablet-lines-iphone"]
 
 [[ability]]
 id = "directive.notmobile"
 upstream = "@notmobile (NotMobileBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/notmobile-lines-desktop"]
 
 [[ability]]
 id = "directive.elsenotmobile"
 upstream = "@elsenotmobile (NotMobileBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/notmobile-lines-iphone"]
 
 [[ability]]
 id = "directive.endnotmobile"
 upstream = "@endnotmobile (NotMobileBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/notmobile-lines-desktop"]
 
 [[ability]]
 id = "directive.android"
 upstream = "@android (AndroidBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/android-lines-android-phone"]
 
 [[ability]]
 id = "directive.elseandroid"
 upstream = "@elseandroid (AndroidBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/android-lines-iphone"]
 
 [[ability]]
 id = "directive.endandroid"
 upstream = "@endandroid (AndroidBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/android-lines-android-phone"]
 
 [[ability]]
 id = "directive.ios"
 upstream = "@ios (iOSBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/ios-lines-iphone"]
 
 [[ability]]
 id = "directive.elseios"
 upstream = "@elseios (iOSBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/ios-lines-desktop"]
 
 [[ability]]
 id = "directive.endios"
 upstream = "@endios (iOSBladeDirective)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/ios-lines-iphone"]
 
 [[ability]]
 id = "directive-class.tag-names"
 upstream = "openingTag(), alternatingTag(), closingTag() of the eight BladeDirective classes"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPLibraryFacts/library-facts"]
 
 [[ability]]
 id = "directive-class.opening-handler"
 upstream = "openingHandler($expression) of the eight classes: the PHP `if` with its test"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/desktop-lines-desktop"]
 
 [[ability]]
 id = "directive-class.alternating-handler"
 upstream = "alternatingHandler($expression): a plain `else`"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/mobile-lines-desktop"]
 
 [[ability]]
 id = "directive-class.closing-handler"
 upstream = "closingHandler($expression): `endif`"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDirectives/nested-handheld-tablet-mobile-ipad"]
 
 [[ability]]
 id = "directive-class.constructors"
 upstream = "new <Name>BladeDirective($mobileDetect); the classes can be extended"
-status = "planned"
+status = "diverged"
 core = false
+reason = "GoBlade registers directive expansions through Option and has no PHP handler objects."
+tests = ["conformance_test.go::TestPHPLibraryFacts/library-facts"]
 
 [[ability]]
 id = "directive.arguments"
 upstream = "any expression on a tag is ignored"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPDifferences/argument-php-array", "conformance_test.go::TestPHPDifferences/argument-php-ternary", "conformance_test.go::TestPHPDirectives/argument-ignored-ipad"]
 
 [[ability]]
 id = "blade.tag-inside-echo"
 upstream = "Blade replaces each tag it scans at the first place the tag's text occurs, inside a quoted `{{ … }}` echo too"
-status = "planned"
+status = "diverged"
 core = false
+reason = "GoBlade keeps a tag inside a quoted echo as literal text. PHP expands the tag even inside the string."
+tests = ["conformance_test.go::TestPHPDifferences/closing-tag-inside-echo"]
 
 [[ability]]
 id = "provider.explicit"
 upstream = "MobileDetectServiceProvider in config/app.php: the `mobile-detect` singleton and the 24 Blade::directive calls"
-status = "planned"
+status = "covered"
 core = true
+tests = ["laravel/package_test.go::TestPackageRequestIsolation", "laravel/package_test.go::TestBladeOptionAndBareRoute"]
 
 [[ability]]
 id = "provider.discovery"
 upstream = "extra.laravel.providers: Composer discovers the provider"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Laravel for Go packages register explicitly in framework.Options.Packages."
+tests = ["laravel/package_test.go::TestPackageRequestIsolation"]
 
 [[ability]]
 id = "binding.mobile-detect"
 upstream = "app('mobile-detect'): the request's Detection\\MobileDetect"
-status = "planned"
+status = "covered"
 core = true
+tests = ["laravel/package_test.go::TestPackageRequestIsolation"]
 
 [[ability]]
 id = "binding.mutable"
 upstream = "the singleton is shared and mutable: setUserAgent(), setHttpHeaders(), setCfHeaders(), setDetectionType() and the optional arguments of is(), isMobile() and isTablet() replace what it holds, and the magic isXxx() reads its per-key cache"
-status = "planned"
+status = "diverged"
 core = false
+reason = "A detector is immutable. Create and bind a new detector to change a request's inputs."
+tests = ["detect_test.go::TestImmutableDetector"]
 
 [[ability]]
 id = "facade.mobile-detect"
 upstream = "the MobileDetect alias: isMobile(), isTablet(), is($key) from anywhere, templates included"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDirectives/facade-in-template-iphone", "conformance_test.go::TestPHPDirectives/facade-is-in-template-android-phone"]
 
 [[ability]]
 id = "facade.accessor"
 upstream = "MobileDetect::getFacadeAccessor(): the container binding `mobile-detect`"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The detector is stored in context and is available through FromContext rather than a string-named service."
+tests = ["laravel/package_test.go::TestBladeOptionAndBareRoute"]
 
 [[ability]]
 id = "detect.construct"
 upstream = "__construct($headers = null, $userAgent = null)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPHeaders", "detect_test.go::TestHeaderDuplicatesAndOverrides"]
 
 [[ability]]
 id = "detect.script-version"
 upstream = "getScriptVersion(), VERSION"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPLibraryFacts/library-facts"]
 
 [[ability]]
 id = "detect.get-user-agent"
 upstream = "getUserAgent()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPHeaders", "detect_test.go::TestHeaderBounds"]
 
 [[ability]]
 id = "detect.check-http-headers"
 upstream = "checkHttpHeadersForMobile()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPHeaders/accept-blocks-wap-profile"]
 
 [[ability]]
 id = "detect.get-ua-http-headers"
 upstream = "getUaHttpHeaders()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPLibraryFacts/library-facts"]
 
 [[ability]]
 id = "detect.get-mobile-headers"
 upstream = "getMobileHeaders()"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPLibraryFacts/library-facts"]
 
 [[ability]]
 id = "detect.is-mobile"
 upstream = "isMobile()"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDeviceRules", "conformance_test.go::TestPHPHeaders"]
 
 [[ability]]
 id = "detect.is-tablet"
 upstream = "isTablet()"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestPHPDeviceRules", "conformance_test.go::TestPHPHeaders"]
 
 [[ability]]
 id = "detect.is"
 upstream = "is($key)"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestPHPKeyedDetection", "conformance_test.go::TestPHPNegativeRules"]
 
 [[ability]]
 id = "detect.is.overrides"
 upstream = "is($key, $userAgent = null, $httpHeaders = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Build a new detector with FromHeadersAndUserAgent and call Is on it."
+tests = ["detect_test.go::TestHeaderDuplicatesAndOverrides"]
 
 [[ability]]
 id = "detect.is-mobile.overrides"
 upstream = "isMobile($userAgent = null, $httpHeaders = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Build a new detector with FromHeadersAndUserAgent and call IsMobile on it."
+tests = ["detect_test.go::TestHeaderDuplicatesAndOverrides"]
 
 [[ability]]
 id = "detect.is-tablet.overrides"
 upstream = "isTablet($userAgent = null, $httpHeaders = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Build a detector with FromUserAgent for a one-off User-Agent lookup and call IsTablet on it."
+tests = ["detect_test.go::TestImmutableDetector"]
 
 [[ability]]
 id = "detect.magic-is"
 upstream = "__call(): isXxx() for every rule"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use Is with an explicit rule key. The result is independent of call order and also searches utility rules."
+tests = ["conformance_test.go::TestPHPDifferences/magic-is-before-is-console"]
 
 [[ability]]
 id = "detect.set-user-agent"
 upstream = "setUserAgent($userAgent = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Build a new detector using FromUserAgent or FromHeadersAndUserAgent."
+tests = ["detect_test.go::TestHeaderDuplicatesAndOverrides"]
 
 [[ability]]
 id = "detect.set-http-headers"
 upstream = "setHttpHeaders($httpHeaders = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Build a new detector using FromHeaders or FromRequest."
+tests = ["detect_test.go::TestHeaderDuplicatesAndOverrides"]
 
 [[ability]]
 id = "detect.get-http-headers"
 upstream = "getHttpHeaders()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Raw request headers stay on the original HTTP request. The detector stores only prepared inputs and verdicts."
+tests = ["detect_test.go::TestHeaderBounds"]
 
 [[ability]]
 id = "detect.get-http-header"
 upstream = "getHttpHeader($header)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read raw header values from the original HTTP request."
+tests = ["detect_test.go::TestHeaderBounds"]
 
 [[ability]]
 id = "detect.set-cf-headers"
 upstream = "setCfHeaders($cfHeaders = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Provide CloudFront headers when constructing a new detector."
+tests = ["detect_test.go::TestHeaderBounds"]
 
 [[ability]]
 id = "detect.get-cf-headers"
 upstream = "getCfHeaders()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The detector stores the viewer flags as booleans. Read raw CloudFront headers from the original HTTP request."
+tests = ["detect_test.go::TestHeaderBounds"]
 
 [[ability]]
 id = "detect.set-detection-type"
 upstream = "setDetectionType($type = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Query all 193 rule keys with Is. Mobile and tablet classifications use their respective rule groups."
+tests = ["conformance_test.go::TestPHPKeyedDetection", "conformance_test.go::TestPHPDeviceRules"]
 
 [[ability]]
 id = "detect.get-detection-rules"
 upstream = "getMobileDetectionRules(), getMobileDetectionRulesExtended(), getRules()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use MatchingRules for the rules that match or Is for the verdict of a named rule."
+tests = ["conformance_test.go::TestPHPDeviceRules"]
 
 [[ability]]
 id = "detect.get-rule-lists"
 upstream = "getPhoneDevices(), getTabletDevices(), getUserAgents(), getBrowsers(), getUtilities(), getOperatingSystems()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use MatchingRules for the names of matching rules. The Go pattern tables are internal."
+tests = ["conformance_test.go::TestPHPDeviceRules"]
 
 [[ability]]
 id = "detect.match"
 upstream = "match($regex, $userAgent = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Patterns are fixed at build time. Call Is to select a built-in rule by name."
+tests = ["conformance_test.go::TestPHPKeyedDetection"]
 
 [[ability]]
 id = "detect.get-matching-regex"
 upstream = "getMatchingRegex()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "MatchingRules returns the keys in upstream order. The detector stores no last-match state."
+tests = ["conformance_test.go::TestPHPDeviceRules"]
 
 [[ability]]
 id = "detect.get-matches-array"
 upstream = "getMatchesArray()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The detector returns boolean verdicts or rule keys. Capture groups are outside the detection API."
+tests = ["conformance_test.go::TestPHPDeviceRules"]
 
 [[ability]]
 id = "detect.version"
 upstream = "version($propertyName, $type = 'text')"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Browser and OS version extraction is outside the detector's device classification API."
+tests = ["detect_test.go::TestDetectionAPIScope"]
 
 [[ability]]
 id = "detect.get-properties"
 upstream = "getProperties()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Version extraction patterns are outside the detector's device classification API."
+tests = ["detect_test.go::TestDetectionAPIScope"]
 
 [[ability]]
 id = "detect.prepare-version-no"
 upstream = "prepareVersionNo($ver)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Version number parsing is outside the detector's device classification API."
+tests = ["detect_test.go::TestDetectionAPIScope"]
 
 [[ability]]
 id = "detect.mobile-grade"
 upstream = "mobileGrade()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Mobile Detect's legacy letter grades depend on version extraction, which is outside the detector's scope."
+tests = ["detect_test.go::TestDetectionAPIScope"]
 
 [[ability]]
 id = "detect.constants"
 upstream = "DETECTION_TYPE_MOBILE, DETECTION_TYPE_EXTENDED, VER, MOBILE_GRADE_A, MOBILE_GRADE_B, MOBILE_GRADE_C, VERSION_TYPE_STRING, VERSION_TYPE_FLOAT"
-status = "planned"
+status = "diverged"
 core = false
+reason = "ScriptVersion identifies the pinned library. The other constants configure version parsing, detection type or legacy grades."
+tests = ["conformance_test.go::TestPHPLibraryFacts/library-facts"]

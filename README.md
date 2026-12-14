@@ -1,15 +1,13 @@
 # goblade-mobile-detect
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/goblade-mobile-detect/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/goblade-mobile-detect/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/goblade-mobile-detect/blob/main/docs/index.md) [![PHP parity: partial](https://img.shields.io/badge/parity-partial%20%C2%B7%201%2C474%20fixtures-yellow?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/goblade-mobile-detect/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/goblade-mobile-detect/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![Go reference](https://img.shields.io/badge/pkg.go.dev-reference-blue?style=flat&logo=go)](https://pkg.go.dev/github.com/bowerbird-si/goblade-mobile-detect) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://oss.bowerbird.si/goblade-mobile-detect/) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%201%2C474%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
-Go port of [`riverskies/laravel-mobile-detect`](https://github.com/riverskies/laravel-mobile-detect): device detection Blade directives such as @desktop, @mobile, @tablet and @handheld for goblade and Laravel for Go.
+Go port of [`riverskies/laravel-mobile-detect`](https://github.com/riverskies/laravel-mobile-detect):
+use device verdicts in GoBlade conditionals or Laravel for Go handlers.
 
-It aims to produce the same output as the PHP package on Go, and is tested against fixtures
-that PHP itself generates.
-
-**Status:** in development, not released yet.
+Community package, not affiliated with Laravel.
 
 ## Quick start
 
@@ -18,22 +16,17 @@ go get github.com/bowerbird-si/goblade-mobile-detect
 ```
 
 ```go
-package goblademobiledetect_test
-
-import (
-	"fmt"
-
-	"github.com/bowerbird-si/goblade-mobile-detect"
+engine := goblade.New(mobiledetect.Option())
+detector := mobiledetect.FromUserAgent("Mozilla/5.0 (iPhone) Mobile Safari/604.1")
+ctx := mobiledetect.WithDetector(context.Background(), detector)
+html, err := engine.RenderString(
+    "@mobile Phone @elsemobile Other @endmobile",
+    nil, goblade.WithContext(ctx),
 )
-
-// The quick start: the README shows this example, and CI runs it.
-func Example() {
-	fmt.Println(goblademobiledetect.Version != "")
-	// Output: true
-}
 ```
 
-The same code is in [`example_test.go`](example_test.go); CI compiles it, and runs it when it has an `// Output:` line.
+See the [runnable example](example_test.go) and [getting started guide](docs/getting-started.md).
+In Laravel for Go, install the [package and request middleware](docs/laravel.md).
 
 ## PHP parity
 
@@ -42,29 +35,40 @@ Follows [riverskies/laravel-mobile-detect](https://github.com/riverskies/laravel
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| partial | 67 | 0 | 0 | 67 | 1,474 | 2026-12-14 |
+| full | 67 | 40 | 27 | 0 | 1,474 | 2026-12-14 |
 
 Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/goblade-mobile-detect/blob/main/parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
 
 ## Differences from PHP
 
-None yet. Every deliberate difference is listed here, with its reason.
+- A tag inside a quoted echo or immediately after a word stays literal.
+  In templates, use GoBlade expressions and the `mobile_detect` helpers.
+- Install the Laravel integration explicitly. Read the detector from the
+  request context and build a new detector for different header inputs.
+  `Is(key)` replaces the magic methods and gives the same answer in any order.
+- Use `MatchingRules()` to inspect detection and the original request for raw
+  headers. The public API covers built-in classification, with version parsing,
+  letter grades, capture state and arbitrary PCRE outside its scope.
+
+See the [migration guide](docs/migrating-from-php.md) for the API map and
+[fixture differences](testdata/differences.json) for the exact expected outputs.
 
 ## Installation and configuration
 
-See the [guide](https://github.com/bowerbird-si/goblade-mobile-detect/blob/main/docs/index.md).
+The [documentation](docs/index.md) covers standalone GoBlade, Laravel for Go,
+rule keys, header precedence and cache behavior.
 
 ## Compatibility
 
 <!-- kit:compatibility -->
 | Module | Framework | Lowest supported | Latest tested | Go |
 | --- | --- | --- | --- | --- |
-| `github.com/bowerbird-si/goblade-mobile-detect` | none | — | — | 1.27 |
+| `github.com/bowerbird-si/goblade-mobile-detect` | `go.laravel.com` v0.3.0 | v0.3.0 | v0.3.0 | 1.27 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-2 tests · 1,474 PHP fixtures (counted by `kit readme`)
+22 tests · 1,474 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
@@ -79,7 +83,9 @@ sure, open an issue first.
 
 ## Credits
 
-Based on [riverskies/laravel-mobile-detect](https://github.com/riverskies/laravel-mobile-detect). Its licence notice is in [NOTICE](NOTICE).
+The directive families follow [riverskies/laravel-mobile-detect](https://github.com/riverskies/laravel-mobile-detect).
+The classification rules come from [mobiledetect/mobiledetectlib](https://github.com/serbanghita/Mobile-Detect).
+Both licences appear in [NOTICE](NOTICE).
 
 ## Status and licence
 

@@ -1,0 +1,22 @@
+{
+  "differences": {
+    "magic-is-before-is-console": {
+      "php": {"answers": [false, false]},
+      "go": {"answers": [true, true]}
+    },
+    "closing-tag-inside-echo": {
+      "php": {"html": "x z &lt;?php endif; ?&gt;\n"},
+      "go": {"html": "x z @enddesktop\n"}
+    }
+  },
+  "directives": {
+    "tag-glued-to-word-desktop": {
+      "php": {"html": "<pB\n"},
+      "go": {"html": "<p@handheld></p>\nB\n"}
+    },
+    "tag-glued-to-word-iphone": {
+      "php": {"html": "<p></p>\n@handheld\nA\n"},
+      "go": {"html": "<p@handheld></p>\nA\n"}
+    }
+  }
+}

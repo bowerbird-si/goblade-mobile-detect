@@ -1,11 +1,15 @@
 # Changelog
 
-All notable changes to this package. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow the package standards'
-versioning rules: while the version is `0.x`, a minor release may break, a patch never does.
+All notable changes are recorded here. This project follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-14
 
 ### Added
 
-- The package scaffold.
+- Mobile Detect 2.8.47 phone, tablet, operating system, browser and utility
+  rule matching with bounded User-Agent preparation.
+- Eight upstream Blade conditional families and rule-key conditions for
+  browser, operating system and device checks.
+- Request-scoped detection in standalone GoBlade and Laravel for Go.
+- Replay of 1,474 PHP fixtures, including an exact record of intentional differences.

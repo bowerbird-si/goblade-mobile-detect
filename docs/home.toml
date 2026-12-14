@@ -1,0 +1,38 @@
+tagline = "Branch on phone, tablet and desktop in GoBlade and Laravel for Go."
+lead = "Use Mobile Detect rules from a request context, a User-Agent string or a set of HTTP headers. The conformance suite replays 1,474 PHP fixtures."
+install = "go get github.com/bowerbird-si/goblade-mobile-detect"
+
+[[feature]]
+title = "Device conditionals"
+text = "Use the eight conditional families from PHP Blade, including mobile, tablet and handheld checks."
+
+[[feature]]
+title = "Named rule lookup"
+text = "Check a specific phone, tablet, browser, operating system or utility rule by name."
+
+[[feature]]
+title = "Request scope"
+text = "Laravel middleware builds a detector once per request. Standalone GoBlade reads it from the render context."
+
+[[feature]]
+title = "Bounded User-Agent matching"
+text = "Run fixed Go regexp rules against a maximum of 500 prepared bytes."
+
+[[example]]
+title = "Choose a layout branch"
+lang = "blade"
+code = '''
+@mobile
+    <a href="/today">Today's sightings</a>
+@elsemobile
+    <a href="/week">This week's sightings</a>
+@endmobile
+'''
+
+[[example]]
+title = "Match a named operating system rule"
+lang = "go"
+code = '''
+d := mobiledetect.FromRequest(r)
+android := d.Is("AndroidOS")
+'''

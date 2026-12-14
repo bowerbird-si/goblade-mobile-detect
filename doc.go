@@ -1,4 +1,3 @@
-// Package goblademobiledetect is a Go port of riverskies/laravel-mobile-detect: device detection Blade directives such as @desktop, @mobile, @tablet and @handheld for goblade and Laravel for Go.
-//
-// Upstream: https://github.com/riverskies/laravel-mobile-detect
-package goblademobiledetect
+// Package mobiledetect identifies devices from HTTP headers using Mobile Detect
+// 2.8.47. Option adds the riverskies/laravel-mobile-detect directives to GoBlade.
+package mobiledetect
