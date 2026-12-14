@@ -1,0 +1,426 @@
+# The PHP parity contract for this port. Format: the kit's parity/README.md.
+# Validate with `scripts/kit parity validate`; the README's parity table is generated from it.
+schema = 1
+
+[upstream]
+package = "riverskies/laravel-mobile-detect"
+version = "1.3"
+commit = "0ddb27d31a4a1148875424426b9feda6598f2f14"     # the full commit SHA of that release
+license = "MIT"
+url = "https://github.com/riverskies/laravel-mobile-detect"
+
+[fixtures]
+# The fixtures come from their owner, another port of the same package. `scripts/kit parity sync`
+# copies them into `path` and copies the owner's count here; the owner's ability ids are shared.
+count = 1474
+source = "github.com/bowerbird-si/oxblade-mobile-detect@6587fe50eafb5a4ab68cc7fa06753709566c3c37:conformance/fixtures"
+path = "testdata/conformance"
+
+[parity]
+level = "partial"
+verified = 2026-12-14
+
+# The ability rows come from the owner: `scripts/kit parity sync` adds them as planned rows. Set each
+# row's status and tests for this port; the ids stay the owner's.
+
+[[ability]]
+id = "directive.desktop"
+upstream = "@desktop (DesktopBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.elsedesktop"
+upstream = "@elsedesktop (DesktopBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.enddesktop"
+upstream = "@enddesktop (DesktopBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.mobile"
+upstream = "@mobile (MobileBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.elsemobile"
+upstream = "@elsemobile (MobileBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.endmobile"
+upstream = "@endmobile (MobileBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.tablet"
+upstream = "@tablet (TabletBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.elsetablet"
+upstream = "@elsetablet (TabletBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.endtablet"
+upstream = "@endtablet (TabletBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.handheld"
+upstream = "@handheld (HandheldBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.elsehandheld"
+upstream = "@elsehandheld (HandheldBladeDirective; the README spells it @elsehandheld)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.endhandheld"
+upstream = "@endhandheld (HandheldBladeDirective)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "directive.nottablet"
+upstream = "@nottablet (NotTabletBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.elsenottablet"
+upstream = "@elsenottablet (NotTabletBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.endnottablet"
+upstream = "@endnottablet (NotTabletBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.notmobile"
+upstream = "@notmobile (NotMobileBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.elsenotmobile"
+upstream = "@elsenotmobile (NotMobileBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.endnotmobile"
+upstream = "@endnotmobile (NotMobileBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.android"
+upstream = "@android (AndroidBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.elseandroid"
+upstream = "@elseandroid (AndroidBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.endandroid"
+upstream = "@endandroid (AndroidBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.ios"
+upstream = "@ios (iOSBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.elseios"
+upstream = "@elseios (iOSBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.endios"
+upstream = "@endios (iOSBladeDirective)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive-class.tag-names"
+upstream = "openingTag(), alternatingTag(), closingTag() of the eight BladeDirective classes"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive-class.opening-handler"
+upstream = "openingHandler($expression) of the eight classes: the PHP `if` with its test"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive-class.alternating-handler"
+upstream = "alternatingHandler($expression): a plain `else`"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive-class.closing-handler"
+upstream = "closingHandler($expression): `endif`"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive-class.constructors"
+upstream = "new <Name>BladeDirective($mobileDetect); the classes can be extended"
+status = "planned"
+core = false
+
+[[ability]]
+id = "directive.arguments"
+upstream = "any expression on a tag is ignored"
+status = "planned"
+core = false
+
+[[ability]]
+id = "blade.tag-inside-echo"
+upstream = "Blade replaces each tag it scans at the first place the tag's text occurs, inside a quoted `{{ … }}` echo too"
+status = "planned"
+core = false
+
+[[ability]]
+id = "provider.explicit"
+upstream = "MobileDetectServiceProvider in config/app.php: the `mobile-detect` singleton and the 24 Blade::directive calls"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.discovery"
+upstream = "extra.laravel.providers: Composer discovers the provider"
+status = "planned"
+core = false
+
+[[ability]]
+id = "binding.mobile-detect"
+upstream = "app('mobile-detect'): the request's Detection\\MobileDetect"
+status = "planned"
+core = true
+
+[[ability]]
+id = "binding.mutable"
+upstream = "the singleton is shared and mutable: setUserAgent(), setHttpHeaders(), setCfHeaders(), setDetectionType() and the optional arguments of is(), isMobile() and isTablet() replace what it holds, and the magic isXxx() reads its per-key cache"
+status = "planned"
+core = false
+
+[[ability]]
+id = "facade.mobile-detect"
+upstream = "the MobileDetect alias: isMobile(), isTablet(), is($key) from anywhere, templates included"
+status = "planned"
+core = true
+
+[[ability]]
+id = "facade.accessor"
+upstream = "MobileDetect::getFacadeAccessor(): the container binding `mobile-detect`"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.construct"
+upstream = "__construct($headers = null, $userAgent = null)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.script-version"
+upstream = "getScriptVersion(), VERSION"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-user-agent"
+upstream = "getUserAgent()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.check-http-headers"
+upstream = "checkHttpHeadersForMobile()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-ua-http-headers"
+upstream = "getUaHttpHeaders()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-mobile-headers"
+upstream = "getMobileHeaders()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.is-mobile"
+upstream = "isMobile()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "detect.is-tablet"
+upstream = "isTablet()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "detect.is"
+upstream = "is($key)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.is.overrides"
+upstream = "is($key, $userAgent = null, $httpHeaders = null)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.is-mobile.overrides"
+upstream = "isMobile($userAgent = null, $httpHeaders = null)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.is-tablet.overrides"
+upstream = "isTablet($userAgent = null, $httpHeaders = null)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.magic-is"
+upstream = "__call(): isXxx() for every rule"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.set-user-agent"
+upstream = "setUserAgent($userAgent = null)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.set-http-headers"
+upstream = "setHttpHeaders($httpHeaders = null)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-http-headers"
+upstream = "getHttpHeaders()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-http-header"
+upstream = "getHttpHeader($header)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.set-cf-headers"
+upstream = "setCfHeaders($cfHeaders = null)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-cf-headers"
+upstream = "getCfHeaders()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.set-detection-type"
+upstream = "setDetectionType($type = null)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-detection-rules"
+upstream = "getMobileDetectionRules(), getMobileDetectionRulesExtended(), getRules()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-rule-lists"
+upstream = "getPhoneDevices(), getTabletDevices(), getUserAgents(), getBrowsers(), getUtilities(), getOperatingSystems()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.match"
+upstream = "match($regex, $userAgent = null)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-matching-regex"
+upstream = "getMatchingRegex()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-matches-array"
+upstream = "getMatchesArray()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.version"
+upstream = "version($propertyName, $type = 'text')"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.get-properties"
+upstream = "getProperties()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.prepare-version-no"
+upstream = "prepareVersionNo($ver)"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.mobile-grade"
+upstream = "mobileGrade()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "detect.constants"
+upstream = "DETECTION_TYPE_MOBILE, DETECTION_TYPE_EXTENDED, VER, MOBILE_GRADE_A, MOBILE_GRADE_B, MOBILE_GRADE_C, VERSION_TYPE_STRING, VERSION_TYPE_FLOAT"
+status = "planned"
+core = false
