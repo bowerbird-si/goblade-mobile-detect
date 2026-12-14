@@ -46,14 +46,25 @@ func (d *Detector) setUserAgent(ua string) {
 // UserAgent returns getUserAgent(), with a separate presence flag for PHP null.
 // The string stores bytes and may contain invalid UTF-8.
 func (d *Detector) UserAgent() (value string, present bool) {
+	if d == nil {
+		return "", false
+	}
 	return d.ua, d.hasUA
 }
 
 // CheckHTTPHeadersForMobile is Mobile Detect's checkHttpHeadersForMobile().
-func (d *Detector) CheckHTTPHeadersForMobile() bool { return d.headerMobile }
+func (d *Detector) CheckHTTPHeadersForMobile() bool {
+	if d == nil {
+		return false
+	}
+	return d.headerMobile
+}
 
 // IsMobile is Mobile Detect's isMobile(), which includes tablets.
 func (d *Detector) IsMobile() bool {
+	if d == nil {
+		return false
+	}
 	d.mobileOnce.Do(func() {
 		d.mobile = d.headerMobile || d.cloudfrontMobile && d.ua == cloudfrontUA ||
 			d.matchesAny(0, mobileEnd)
@@ -64,6 +75,9 @@ func (d *Detector) IsMobile() bool {
 // IsTablet is Mobile Detect's isTablet(). CloudFront's tablet flag is
 // independent of its mobile flag.
 func (d *Detector) IsTablet() bool {
+	if d == nil {
+		return false
+	}
 	d.tabletOnce.Do(func() {
 		d.tablet = d.cloudfrontTablet && d.ua == cloudfrontUA || d.matchesAny(tabletStart, tabletEnd)
 	})
@@ -73,7 +87,7 @@ func (d *Detector) IsTablet() bool {
 // Is is Mobile Detect's is(key). Use the rule name, such as "AndroidOS" or
 // "iPhone". Keys are ASCII case-insensitive. Unknown keys return false.
 func (d *Detector) Is(key string) bool {
-	if !d.hasUA || len(key) > maxRuleKey {
+	if d == nil || !d.hasUA || len(key) > maxRuleKey {
 		return false
 	}
 	rule, ok := rulesByKey[strings.ToLower(key)]
@@ -84,7 +98,7 @@ func (d *Detector) Is(key string) bool {
 // order (the order behind is(key)). It returns an independent slice.
 func (d *Detector) MatchingRules() []string {
 	var matches []string
-	if d.hasUA {
+	if d != nil && d.hasUA {
 		ua := ruleInput(d.ua)
 		for _, rule := range compiledRules {
 			if rule.matches(ua) {
@@ -96,7 +110,7 @@ func (d *Detector) MatchingRules() []string {
 }
 
 func (d *Detector) matchesAny(start, end int) bool {
-	if !d.hasUA {
+	if d == nil || !d.hasUA {
 		return false
 	}
 	ua := ruleInput(d.ua)
@@ -110,6 +124,9 @@ func (d *Detector) matchesAny(start, end int) bool {
 
 // String describes the detector without exposing the request's User-Agent.
 func (d *Detector) String() string {
+	if d == nil {
+		return "MobileDetect(0 User-Agent bytes)"
+	}
 	return fmt.Sprintf("MobileDetect(%d User-Agent bytes)", len(d.ua))
 }
 

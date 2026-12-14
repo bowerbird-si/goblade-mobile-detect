@@ -1,6 +1,7 @@
 package laravel_test
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"log/slog"
@@ -124,4 +125,31 @@ func TestPackageWithCustomPrecompiler(t *testing.T) {
 		rt.Get("/device", renderDevice)
 	}})
 	get(t, app, "/api/device", "iPad", "", "tablet")
+}
+
+func TestTypedNilRequestContext(t *testing.T) {
+	var nilReq *web.Request
+	if detect.FromContext(nilReq).IsMobile() {
+		t.Fatal("typed-nil *web.Request reported mobile")
+	}
+	ctx := detect.WithRequest(nilReq, nilReq)
+	if detect.FromContext(ctx).IsMobile() {
+		t.Fatal("WithRequest on typed-nil *web.Request reported mobile")
+	}
+}
+
+func ExamplePackage() {
+	_ = detect.Package(blade.WithFS(views))
+	// Output:
+}
+
+func ExampleBladeOption() {
+	_ = blade.Package(blade.WithFS(views), detect.BladeOption())
+	// Output:
+}
+
+func ExampleWithRequest() {
+	ctx := detect.WithRequest(context.Background(), nil)
+	fmt.Println(detect.FromContext(ctx).IsMobile())
+	// Output: false
 }

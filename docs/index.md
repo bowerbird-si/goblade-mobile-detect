@@ -1,6 +1,6 @@
 # goblade-mobile-detect
 
-Detect phones, tablets, browsers and operating systems from HTTP headers, then branch on the results in GoBlade templates or Laravel for Go handlers.
+Go port of [riverskies/laravel-mobile-detect](https://github.com/riverskies/laravel-mobile-detect) and [mobiledetect/mobiledetectlib](https://github.com/serbanghita/Mobile-Detect): detect phones, tablets, browsers and operating systems from HTTP headers, then branch on the results in GoBlade templates or Laravel for Go handlers.
 
 Community package, not affiliated with Laravel.
 

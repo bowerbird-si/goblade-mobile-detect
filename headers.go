@@ -15,7 +15,9 @@ const (
 
 // Header is an HTTP field and value for new MobileDetect(headers).
 type Header struct {
-	Name  string
+	// Name is the HTTP header field name (case-insensitive, hyphens or underscores).
+	Name string
+	// Value is the raw HTTP header field value.
 	Value string
 }
 
@@ -36,7 +38,9 @@ func UAHeaders() []string { return slices.Clone(uaHeaders[:]) }
 // MobileHeader describes one entry in Mobile Detect's getMobileHeaders().
 // A nil Contains slice means the field's presence is enough.
 type MobileHeader struct {
-	Name     string
+	// Name is the HTTP header field name checked for mobile indicators.
+	Name string
+	// Contains lists substrings that must appear in the header value, or nil if presence alone matches.
 	Contains []string
 }
 

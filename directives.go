@@ -45,6 +45,10 @@ var tags = func() map[string]string {
 // Use Option for standalone installations, or pair Rewrite with Helpers in a
 // custom precompiler pipeline.
 func Rewrite(source goblade.Source) (string, error) {
+	return rewriteWithNamespaces(source, nil)
+}
+
+func rewriteWithNamespaces(source goblade.Source, namespaces map[string]string) (string, error) {
 	text := source.Text
 	var out strings.Builder
 	start := 0
@@ -52,7 +56,7 @@ func Rewrite(source goblade.Source) (string, error) {
 		tail := text[i:]
 		// Treat echoes, comments and raw blocks as opaque to directive
 		// expansion. GoBlade owns their syntax and diagnostics.
-		open, end := protected(tail)
+		open, end := protected(text, i)
 		if open != 0 {
 			stop := delimitedEnd(tail, open, end)
 			if stop < 0 {
@@ -61,12 +65,20 @@ func Rewrite(source goblade.Source) (string, error) {
 			i += stop
 			continue
 		}
+		if tail[0] == '<' {
+			if next := skipComponentTag(text, i, namespaces); next > i {
+				i = next
+				continue
+			}
+			i++
+			continue
+		}
 		if tail[0] != '@' {
 			i++
 			continue
 		}
 		if strings.HasPrefix(tail, "@@") {
-			i += 2
+			i = skipEscapedDirective(text, i)
 			continue
 		}
 		j := i + 1
@@ -114,6 +126,10 @@ func Rewrite(source goblade.Source) (string, error) {
 				return "", fmt.Errorf("@%s requires a Mobile Detect rule key", name)
 			}
 			replacement = "@if(mobile_detect.is(" + arg + "))"
+		} else if j < len(text) && word(text[j]) && word(replacement[len(replacement)-1]) {
+			// Discarding an empty or ignored argument list like @endmobile()suffix
+			// or @elsedesktop()Phone must not fuse @endif/@else with the next word.
+			replacement += `{{ "" }}`
 		}
 		out.WriteString(text[start:i])
 		out.WriteString(replacement)
@@ -131,7 +147,100 @@ func word(b byte) bool {
 	return b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z' || b >= '0' && b <= '9' || b == '_'
 }
 
-func protected(source string) (int, string) {
+func byteAt(s string, i int) byte {
+	if i >= 0 && i < len(s) {
+		return s[i]
+	}
+	return 0
+}
+
+func space(b byte) bool { return b == ' ' || b >= '\t' && b <= '\r' }
+
+func skipEscapedDirective(text string, i int) int {
+	// Advance past @@ and any immediately following escaped directive name and
+	// parenthesized argument list so content like @@device("@desktop") stays literal.
+	j := i + 2
+	if j >= len(text) || !word(text[j]) {
+		return j
+	}
+	for j < len(text) && word(text[j]) {
+		j++
+	}
+	if strings.HasPrefix(text[j:], "::") && j+2 < len(text) && word(text[j+2]) {
+		j += 2
+		for j < len(text) && word(text[j]) {
+			j++
+		}
+	}
+	argStart := j
+	for argStart < len(text) && (text[argStart] == ' ' || text[argStart] == '\t') {
+		argStart++
+	}
+	if argStart < len(text) && text[argStart] == '(' {
+		if end := argumentEnd(text, argStart); end >= 0 {
+			return end
+		}
+		return len(text)
+	}
+	return j
+}
+
+func skipComponentTag(text string, start int, namespaces map[string]string) int {
+	i := start + 1
+	if byteAt(text, i) == '/' {
+		i++
+	}
+	n := i
+	for b := byteAt(text, i); word(b) || b == '-' || b == '.'; b = byteAt(text, i) {
+		i++
+	}
+	switch {
+	case strings.HasPrefix(text[n:], "x-"):
+		i = n + 2
+	case byteAt(text, i) == ':':
+		ns := text[n:i]
+		if ns != "x" {
+			if _, ok := namespaces[ns]; !ok {
+				return start
+			}
+		}
+		i++
+	default:
+		return start
+	}
+	name := i
+	for b := byteAt(text, i); word(b) || b == '-' || b == '.' || b == ':'; b = byteAt(text, i) {
+		i++
+	}
+	b := byteAt(text, i)
+	if i == name || (b != '>' && b != '/' && !space(b)) {
+		return start
+	}
+	for i < len(text) {
+		if open, end := protected(text, i); open != 0 {
+			stop := delimitedEnd(text[i:], open, end)
+			if stop < 0 {
+				return len(text)
+			}
+			i += stop
+			continue
+		}
+		c := text[i]
+		if c == '>' {
+			return i + 1
+		}
+		if c == '\'' || c == '"' {
+			i = skipQuoted(text, i)
+			continue
+		}
+		i++
+	}
+	return len(text)
+}
+
+func protected(text string, i int) (int, string) {
+	source := text[i:]
+	boundary := i == 0 || (!word(text[i-1]) && text[i-1] != '@')
 	switch {
 	case strings.HasPrefix(source, "{{--"):
 		return 4, "--}}"
@@ -141,11 +250,11 @@ func protected(source string) (int, string) {
 		return 2, "}}"
 	case strings.HasPrefix(source, "{!!"):
 		return 3, "!!}"
-	case rawTag(source, "@verbatim"):
+	case boundary && rawTag(source, "@verbatim"):
 		return len("@verbatim"), "@endverbatim"
-	case rawTag(source, "@code"):
+	case boundary && rawTag(source, "@code") && !strings.HasPrefix(strings.TrimLeft(source[len("@code"):], " \t"), "("):
 		return len("@code"), "@endcode"
-	case rawTag(source, "@php") && !strings.HasPrefix(strings.TrimLeft(source[len("@php"):], " \t"), "("):
+	case boundary && rawTag(source, "@php") && !strings.HasPrefix(strings.TrimLeft(source[len("@php"):], " \t"), "("):
 		return len("@php"), "@endphp"
 	default:
 		return 0, ""
@@ -167,7 +276,14 @@ func delimitedEnd(source string, start int, end string) int {
 	}
 	if end[0] == '@' {
 		for i := start; i < len(source); {
-			if rawTag(source[i:], end) {
+			if end == "@endverbatim" {
+				if len(source)-i >= len(end) && strings.EqualFold(source[i:i+len(end)], end) {
+					return i + len(end)
+				}
+				i++
+				continue
+			}
+			if (i == 0 || (!word(source[i-1]) && source[i-1] != '@')) && rawTag(source[i:], end) {
 				return i + len(end)
 			}
 			if end == "@endcode" || end == "@endphp" {

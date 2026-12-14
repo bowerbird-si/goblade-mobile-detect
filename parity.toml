@@ -232,7 +232,7 @@ id = "directive.arguments"
 upstream = "any expression on a tag is ignored"
 status = "covered"
 core = false
-tests = ["conformance_test.go::TestPHPDifferences/argument-php-array", "conformance_test.go::TestPHPDifferences/argument-php-ternary", "conformance_test.go::TestPHPDirectives/argument-ignored-ipad"]
+tests = ["conformance_test.go::TestPHPDifferences/argument-php-array", "conformance_test.go::TestPHPDifferences/argument-php-ternary", "conformance_test.go::TestPHPDirectives/argument-ignored-ipad", "detect_test.go::TestGateRegressions"]
 
 [[ability]]
 id = "blade.tag-inside-echo"

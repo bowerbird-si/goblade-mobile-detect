@@ -13,8 +13,9 @@ import (
 	"go.laravel.com/web"
 )
 
-// BladeOption attaches the PHP Blade directives to blade.Package. When using
-// this option directly, add Middleware to the routes that read request headers.
+// BladeOption attaches the PHP Blade directives to blade.Package, for example
+// blade.Package(laravel.BladeOption()). When using this option directly, add
+// Middleware to the routes that read request headers.
 func BladeOption() blade.Option {
 	return bladeopt.Combine(
 		blade.WithPrecompiler(mobiledetect.Rewrite),
@@ -23,7 +24,8 @@ func BladeOption() blade.Option {
 }
 
 // Package installs Blade with the mobile directives and adds Middleware to
-// the web and API stacks. Use it in place of blade.Package in app options.
+// the web and API stacks, for example framework.WithPackages(laravel.Package()).
+// Use it in place of blade.Package in app options.
 func Package(opts ...blade.Option) framework.Package {
 	return registration{slices.Clone(opts)}
 }

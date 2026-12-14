@@ -68,7 +68,7 @@ rule keys, header precedence and cache behavior.
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-22 tests · 1,474 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+28 tests · 1,474 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

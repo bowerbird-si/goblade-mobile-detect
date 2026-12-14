@@ -1,12 +1,14 @@
 package mobiledetect
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"reflect"
 	"strings"
 	"sync"
 	"testing"
+	"testing/fstest"
 
 	"github.com/bowerbird-si/goblade"
 )
@@ -183,4 +185,81 @@ func TestRewritePreservesNonDirectiveSource(t *testing.T) {
 	if got != source.Text || err != nil {
 		t.Fatalf("transformed protected source to %q, %v", got, err)
 	}
+}
+
+func TestGateRegressions(t *testing.T) {
+	t.Run("inline-code-directive", func(t *testing.T) {
+		engine := goblade.New(Option())
+		ctx := WithDetector(t.Context(), FromUserAgent("iPhone"))
+		got, err := engine.RenderString(`@code(n := 1)@mobile Phone @elsemobile Other @endmobile`, nil, goblade.WithContext(ctx))
+		if err != nil || strings.TrimSpace(got) != "Phone" {
+			t.Fatalf("got %q, %v; want Phone", got, err)
+		}
+		got, err = engine.RenderString(`@mobile @code(n := 1)Phone @endmobile`, nil, goblade.WithContext(ctx))
+		if err != nil || strings.TrimSpace(got) != "Phone" {
+			t.Fatalf("nested inline @code: got %q, %v; want Phone", got, err)
+		}
+	})
+
+	t.Run("escaped-and-component-attributes", func(t *testing.T) {
+		got, err := Rewrite(goblade.Source{Text: `@@device("@desktop")`})
+		if err != nil || got != `@@device("@desktop")` {
+			t.Fatalf("escaped directive: got %q, %v", got, err)
+		}
+		engine := goblade.New(
+			Option(),
+			goblade.WithLoader(goblade.FSLoader(fstest.MapFS{
+				"components/label.blade.html":   {Data: []byte(`[{{ title }}]`)},
+				"components/ui-card.blade.html": {Data: []byte(`({{ title }})`)},
+			})),
+			goblade.WithTagNamespace("ui", "ui"),
+		)
+		out, err := engine.RenderString(`<x-label title="@os" /><ui:card title="@mobile" />`, nil)
+		if err != nil || out != `[@os](@mobile)` {
+			t.Fatalf("component attributes: got %q, %v; want [@os](@mobile)", out, err)
+		}
+	})
+
+	t.Run("discarded-args-preserve-boundaries", func(t *testing.T) {
+		engine := goblade.New(Option())
+		ctx := WithDetector(t.Context(), FromUserAgent("iPhone"))
+		got, err := engine.RenderString(`@mobile(true)Phone @endmobile()suffix`, nil, goblade.WithContext(ctx))
+		if err != nil || got != "Phone suffix" {
+			t.Fatalf("endmobile()suffix: got %q, %v; want %q", got, err, "Phone suffix")
+		}
+		got, err = engine.RenderString(`@desktop Desktop @elsedesktop()Phone @enddesktop`, nil, goblade.WithContext(ctx))
+		if err != nil || got != "Phone " {
+			t.Fatalf("elsedesktop()Phone: got %q, %v; want %q", got, err, "Phone ")
+		}
+	})
+
+	t.Run("endverbatim-prefix-closer", func(t *testing.T) {
+		engine := goblade.New(Option())
+		ctx := WithDetector(t.Context(), FromUserAgent("iPhone"))
+		got, err := engine.RenderString(`@verbatim Raw @endverbatimText @mobile Phone @endmobile`, nil, goblade.WithContext(ctx))
+		if err != nil || got != "Raw Text  Phone " {
+			t.Fatalf("endverbatimText: got %q, %v; want %q", got, err, "Raw Text  Phone ")
+		}
+	})
+
+	t.Run("nil-safety", func(t *testing.T) {
+		var nilDet *Detector
+		if nilDet.IsMobile() || nilDet.IsTablet() || nilDet.Is("iPhone") || nilDet.CheckHTTPHeadersForMobile() {
+			t.Fatal("nil detector reported match")
+		}
+		if ua, ok := nilDet.UserAgent(); ua != "" || ok {
+			t.Fatalf("nil UserAgent = %q, %v", ua, ok)
+		}
+		if len(nilDet.MatchingRules()) != 0 {
+			t.Fatal("nil MatchingRules non-empty")
+		}
+		if nilDet.String() != "MobileDetect(0 User-Agent bytes)" {
+			t.Fatalf("nil String = %q", nilDet.String())
+		}
+		var nilCtx context.Context
+		ctx := WithDetector(nilCtx, FromUserAgent("iPhone"))
+		if !FromContext(ctx).IsMobile() {
+			t.Fatal("WithDetector(nil, d) did not bind detector")
+		}
+	})
 }
